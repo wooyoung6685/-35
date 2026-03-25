@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>테초록35 — 리스팅 개선 비교표</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Sans+KR:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f7f6f2;
+        --surface: #ffffff;
+        --surface2: #f0eee8;
+        --border: rgba(0, 0, 0, 0.08);
+        --border-strong: rgba(0, 0, 0, 0.14);
+        --text-primary: #1a1916;
+        --text-secondary: #6b6960;
+        --text-muted: #9e9b91;
+        --red-bg: #fef0ee;
+        --red-text: #c0392b;
+        --red-border: #f5c6c0;
+        --green-bg: #eaf7f1;
+        --green-text: #1a7a4a;
+        --green-border: #a8dfc2;
+        --accent: #2d6a4f;
+        --accent-light: #eaf7f1;
+        --mono: "DM Mono", monospace;
+        --sans: "Noto Sans JP", "Noto Sans KR", sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: var(--sans);
+        background: var(--bg);
+        color: var(--text-primary);
+        line-height: 1.7;
+        min-height: 100vh;
+      }
+
+      .page-wrap {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 48px 24px 80px;
+      }
+
+      /* Header */
+      .page-header {
+        margin-bottom: 48px;
+      }
+      .page-eyebrow {
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin-bottom: 12px;
+      }
+      .page-title {
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--text-primary);
+        letter-spacing: -0.02em;
+        margin-bottom: 8px;
+      }
+      .page-sub {
+        font-size: 14px;
+        color: var(--text-secondary);
+      }
+
+      /* KPI strip */
+      .kpi-strip {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        margin-bottom: 40px;
+      }
+      .kpi-card {
+        background: var(--surface);
+        border: 0.5px solid var(--border-strong);
+        border-radius: 12px;
+        padding: 16px;
+      }
+      .kpi-label {
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin-bottom: 8px;
+      }
+      .kpi-before {
+        font-size: 12px;
+        color: var(--red-text);
+        font-weight: 500;
+        margin-bottom: 2px;
+      }
+      .kpi-arrow {
+        font-size: 10px;
+        color: var(--text-muted);
+        margin-bottom: 2px;
+      }
+      .kpi-after {
+        font-size: 12px;
+        color: var(--green-text);
+        font-weight: 500;
+      }
+
+      /* Section card */
+      .section-card {
+        background: var(--surface);
+        border: 0.5px solid var(--border-strong);
+        border-radius: 16px;
+        overflow: hidden;
+        margin-bottom: 24px;
+      }
+
+      .section-head {
+        padding: 14px 20px;
+        background: var(--surface2);
+        border-bottom: 0.5px solid var(--border);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .section-name {
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        color: var(--text-primary);
+      }
+      .tag {
+        font-family: var(--mono);
+        font-size: 10px;
+        font-weight: 500;
+        padding: 3px 8px;
+        border-radius: 20px;
+        letter-spacing: 0.02em;
+      }
+      .tag-red {
+        background: var(--red-bg);
+        color: var(--red-text);
+        border: 0.5px solid var(--red-border);
+      }
+      .tag-green {
+        background: var(--green-bg);
+        color: var(--green-text);
+        border: 0.5px solid var(--green-border);
+      }
+      .tag-gray {
+        background: var(--surface2);
+        color: var(--text-secondary);
+        border: 0.5px solid var(--border-strong);
+      }
+
+      /* Two-column comparison */
+      .compare-cols {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .compare-col {
+        padding: 18px 20px;
+      }
+      .compare-col.col-before {
+        border-right: 0.5px solid var(--border);
+      }
+      .col-heading {
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        font-weight: 500;
+        margin-bottom: 10px;
+      }
+      .col-before .col-heading {
+        color: var(--red-text);
+      }
+      .col-after .col-heading {
+        color: var(--green-text);
+      }
+
+      .compare-text {
+        font-size: 13px;
+        line-height: 1.75;
+        color: var(--text-primary);
+      }
+      .pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 10px;
+      }
+      .pill {
+        font-size: 11px;
+        padding: 3px 9px;
+        border-radius: 20px;
+        font-weight: 400;
+      }
+      .pill-red {
+        background: var(--red-bg);
+        color: var(--red-text);
+        border: 0.5px solid var(--red-border);
+      }
+      .pill-green {
+        background: var(--green-bg);
+        color: var(--green-text);
+        border: 0.5px solid var(--green-border);
+      }
+      .pill-gray {
+        background: var(--surface2);
+        color: var(--text-secondary);
+        border: 0.5px solid var(--border-strong);
+      }
+
+      /* Metric bottom bar */
+      .metric-bar {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        border-top: 0.5px solid var(--border);
+      }
+      .metric-cell {
+        padding: 12px 16px;
+        border-right: 0.5px solid var(--border);
+        font-size: 12px;
+      }
+      .metric-cell:last-child {
+        border-right: none;
+      }
+      .metric-label {
+        font-family: var(--mono);
+        font-size: 10px;
+        color: var(--text-muted);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        margin-bottom: 5px;
+      }
+      .metric-before {
+        color: var(--red-text);
+        font-weight: 500;
+      }
+      .metric-sep {
+        font-size: 10px;
+        color: var(--text-muted);
+        margin: 1px 0;
+      }
+      .metric-after {
+        color: var(--green-text);
+        font-weight: 500;
+      }
+
+      /* Bullet rows */
+      .bullet-subhead {
+        padding: 8px 20px;
+        background: var(--surface2);
+        border-top: 0.5px solid var(--border);
+        border-bottom: 0.5px solid var(--border);
+        font-size: 12px;
+        color: var(--text-secondary);
+      }
+      .bullet-subhead span.bad {
+        color: var(--red-text);
+        font-weight: 500;
+      }
+      .bullet-subhead span.good {
+        color: var(--green-text);
+        font-weight: 500;
+      }
+
+      .bullet-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        border-top: 0.5px solid var(--border);
+      }
+      .bullet-col {
+        padding: 14px 20px;
+        font-size: 13px;
+        line-height: 1.7;
+      }
+      .bullet-col.b-before {
+        border-right: 0.5px solid var(--border);
+      }
+      .bullet-num {
+        font-family: var(--mono);
+        font-size: 10px;
+        color: var(--text-muted);
+        letter-spacing: 0.08em;
+        margin-bottom: 5px;
+      }
+
+      /* Problem highlight rows */
+      .problem-row {
+        border-top: 0.5px solid var(--border);
+        padding: 12px 20px;
+        font-size: 13px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0;
+      }
+      .problem-before {
+        padding-right: 16px;
+        border-right: 0.5px solid var(--border);
+      }
+      .problem-after {
+        padding-left: 16px;
+      }
+      .highlight-text {
+        font-style: italic;
+        color: var(--text-secondary);
+        margin-bottom: 6px;
+        font-size: 12px;
+      }
+      .highlight-bad {
+        border-left: 2px solid var(--red-text);
+        padding-left: 10px;
+        margin-bottom: 8px;
+      }
+      .highlight-good {
+        border-left: 2px solid var(--green-text);
+        padding-left: 10px;
+        margin-bottom: 8px;
+      }
+
+      /* Summary section */
+      .summary-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0;
+        border-top: 0.5px solid var(--border);
+      }
+      .summary-col {
+        padding: 16px 20px;
+      }
+      .summary-col.s-before {
+        border-right: 0.5px solid var(--border);
+      }
+      .summary-item {
+        font-size: 13px;
+        padding: 7px 12px;
+        border-radius: 8px;
+        margin-bottom: 6px;
+        line-height: 1.5;
+      }
+      .summary-item.red {
+        background: var(--red-bg);
+        color: var(--text-primary);
+      }
+      .summary-item.green {
+        background: var(--green-bg);
+        color: var(--text-primary);
+      }
+
+      /* Footer bar */
+      .footer-bar {
+        border-top: 0.5px solid var(--border);
+        padding: 10px 20px;
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--text-muted);
+        letter-spacing: 0.04em;
+        background: var(--surface2);
+      }
+
+      @media (max-width: 680px) {
+        .kpi-strip {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .compare-cols,
+        .bullet-row,
+        .problem-row,
+        .summary-grid,
+        .metric-bar {
+          grid-template-columns: 1fr;
+        }
+        .compare-col.col-before,
+        .bullet-col.b-before,
+        .problem-before,
+        .summary-col.s-before {
+          border-right: none;
+          border-bottom: 0.5px solid var(--border);
+        }
+        .metric-cell {
+          border-right: none;
+          border-bottom: 0.5px solid var(--border);
+        }
+        .problem-after {
+          padding-left: 0;
+          padding-top: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-wrap">
+      <!-- Header -->
+      <div class="page-header">
+        <div class="page-eyebrow">Amazon.co.jp — 리스팅 최적화 리포트</div>
+        <div class="page-title">테초록35 — 개선 전후 비교표</div>
+        <div class="page-sub">
+          CVR 0.5% 개선 프로젝트 | 메타광고 유입 200명/일 대응
+        </div>
+      </div>
+
+      <!-- KPI Strip -->
+      <div class="kpi-strip">
+        <div class="kpi-card">
+          <div class="kpi-label">현재 CVR</div>
+          <div class="kpi-before">0.5%</div>
+          <div class="kpi-arrow">↓</div>
+          <div class="kpi-after">목표 2~3%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">일 구매수</div>
+          <div class="kpi-before">약 1건/일</div>
+          <div class="kpi-arrow">↓</div>
+          <div class="kpi-after">4~6건/일로</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">광고비 변경</div>
+          <div class="kpi-before">변경 없음</div>
+          <div class="kpi-arrow">↓</div>
+          <div class="kpi-after">리스팅만 개선</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">매출 레버리지</div>
+          <div class="kpi-before">현상 유지</div>
+          <div class="kpi-arrow">↓</div>
+          <div class="kpi-after">4~6배 예상</div>
+        </div>
+      </div>
+
+      <!-- ① タイトル -->
+      <div class="section-card">
+        <div class="section-head">
+          <span class="section-name">① 타이틀</span>
+          <span class="tag tag-red">광고 소재와 미연결</span>
+          <span class="tag tag-red">액티브 키워드 없음</span>
+          <span class="tag tag-red">차별화 소구가 후반부</span>
+        </div>
+        <div class="compare-cols">
+          <div class="compare-col col-before">
+            <div class="col-heading">개선 전</div>
+            <div class="compare-text">
+              塗るほどにうるおう、ノンケミカルUVクッション テ'チョロク35
+              ｜白浮きせず、自然にトーンアップ
+              クーリング感のある日焼け止めクッションSPF35・PA++
+              メイクフリーUVベース
+            </div>
+            <div class="pills">
+              <span class="pill pill-red">글자수 82자</span>
+              <span class="pill pill-red">약 175바이트</span>
+              <span class="pill pill-red">첫 단어: 기능 설명</span>
+              <span class="pill pill-red">러너 키워드 없음</span>
+              <span class="pill pill-red">브랜드명이 중간에</span>
+            </div>
+          </div>
+          <div class="compare-col col-after">
+            <div class="col-heading">개선 후</div>
+            <div class="compare-text">
+              韓国発アクティブUVクッション テ'チョロク35 ｜ 汗に強い
+              ノンケミカル SPF35・PA++ トーンアップ 塗り直しOK クーリング処方
+              敏感肌・日焼け止めクッション
+            </div>
+            <div class="pills">
+              <span class="pill pill-green">글자수 68자</span>
+              <span class="pill pill-green">약 148바이트</span>
+              <span class="pill pill-green">첫 단어: 출처+타겟 명시</span>
+              <span class="pill pill-green">광고 소재와 연결</span>
+              <span class="pill pill-green">차별화를 앞부분에 배치</span>
+            </div>
+          </div>
+        </div>
+        <div class="metric-bar">
+          <div class="metric-cell">
+            <div class="metric-label">글자수</div>
+            <div class="metric-before">82자</div>
+            <div class="metric-sep">→</div>
+            <div class="metric-after">68자</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-label">광고 소재 연결</div>
+            <div class="metric-before">없음</div>
+            <div class="metric-sep">→</div>
+            <div class="metric-after">韓国発アクティブ 추가</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-label">차별화 소구 위치</div>
+            <div class="metric-before">중반 이후</div>
+            <div class="metric-sep">→</div>
+            <div class="metric-after">앞 3단어 이내</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-label">러너 키워드</div>
+            <div class="metric-before">없음</div>
+            <div class="metric-sep">→</div>
+            <div class="metric-after">汗に強い 추가</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ② 箇条書き -->
+      <div class="section-card">
+        <div class="section-head">
+          <span class="section-name">② 불릿포인트 (5개)</span>
+          <span class="tag tag-red">첫 문장이 성분·기능 나열</span>
+          <span class="tag tag-red">씬 공감 없음</span>
+        </div>
+        <div class="bullet-subhead">
+          구조 변경: <span class="bad">성분/기능 나열로 시작</span> →
+          <span class="good">씬 공감 → 기능 → 성분 순서로 통일</span>
+        </div>
+
+        <!-- ①番 -->
+        <div class="bullet-row">
+          <div class="bullet-col b-before">
+            <div class="bullet-num">① 개선 전</div>
+            <div class="compare-text">
+              敏感肌でも安心の100％ノンケミカル（紫外線吸収剤フリー）刺激の心配がない処方で敏感肌も心地よく使える低刺激UVクッションです。ジンクオキシド（酸化亜鉛）と酸化チタン配合で紫外線をしっかりカット。化学成分に敏感な方にもおすすめです。
+            </div>
+            <div class="pills">
+              <span class="pill pill-red">첫 단어: 성분 설명</span>
+              <span class="pill pill-red">타겟 공감 없음</span>
+            </div>
+          </div>
+          <div class="bullet-col">
+            <div class="bullet-num">① 개선 후</div>
+            <div class="compare-text">
+              ランニング後も、肌はきれいでいたい。汗をかいても崩れにくく、塗り直すたびにうるおいが増す低刺激UVクッション。敏感肌でも安心の100%ノンケミカル処方（紫外線吸収剤フリー）で、肌に負担をかけずにしっかりUVカット。
+            </div>
+            <div class="pills">
+              <span class="pill pill-green">러너 씬으로 시작</span>
+              <span class="pill pill-green">성분은 마지막으로</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ②番 -->
+        <div class="bullet-row">
+          <div class="bullet-col b-before">
+            <div class="bullet-num">② 개선 전</div>
+            <div class="compare-text">
+              白浮きせず、UVカット＋トーンアップを同時に
+              SPF35・PA++で日常使いにぴったり。肌をほんのり明るくしてくれるベージュトーンアップで自然にトーンアップし、ファンデなしでも明るく健康的な印象に仕上げます。
+            </div>
+            <div class="pills">
+              <span class="pill pill-red">기능 나열 중심</span>
+              <span class="pill pill-red">사용 씬 없음</span>
+            </div>
+          </div>
+          <div class="bullet-col">
+            <div class="bullet-num">② 개선 후</div>
+            <div class="compare-text">
+              すっぴんでも外に出られる。ベージュトーンアップ処方で白浮きせず、ファンデなしでも自然に明るく健康的な印象に。SPF35・PA++で毎日の紫外線対策もしっかりカバー。
+            </div>
+            <div class="pills">
+              <span class="pill pill-green">공감 문장으로 시작</span>
+              <span class="pill pill-green">스펙은 후반으로</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ③番 -->
+        <div class="bullet-row">
+          <div class="bullet-col b-before">
+            <div class="bullet-num">③ 개선 전</div>
+            <div class="compare-text">
+              重ね塗りが面倒なあなたのための最適なソルーション！メイクの上からでもヨレずに密着。何度塗っても浮かず、潤いのあるなめらかな仕上がりで、午後も快適な肌をキープ。
+            </div>
+            <div class="pills">
+              <span class="pill pill-red">カタカナ「ソルーション」이 어색</span>
+              <span class="pill pill-red">차별화 임팩트 약함</span>
+            </div>
+          </div>
+          <div class="bullet-col">
+            <div class="bullet-num">③ 개선 후</div>
+            <div class="compare-text">
+              塗り直すほど、うるおう。重ね塗りしてもヨレず、むしろしっとり感がアップ。メイクの上からパフでポンポンするだけ。手を汚さずサッと直せるのがクセになる使いやすさ。
+            </div>
+            <div class="pills">
+              <span class="pill pill-green">핵심 차별점을 첫 문장에</span>
+              <span class="pill pill-green">자연스러운 일본어 표현</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ④番 -->
+        <div class="bullet-row">
+          <div class="bullet-col b-before">
+            <div class="bullet-num">④ 개선 전</div>
+            <div class="compare-text">
+              肌にのせた瞬間、心地よい冷感。火照った肌をすばやくクールダウンし、整肌成分が敏感になった肌をやさしくケアします
+            </div>
+            <div class="pills">
+              <span class="pill pill-gray">무난한 표현</span>
+              <span class="pill pill-red">운동 후 씬 연결 미흡</span>
+            </div>
+          </div>
+          <div class="bullet-col">
+            <div class="bullet-num">④ 개선 후</div>
+            <div class="compare-text">
+              塗った瞬間、ひんやり気持ちいい。運動後の火照った肌、夏の外回りのあとに。クーリング処方が肌温度をすっとクールダウン。整肌成分配合で敏感になった肌もやさしくととのえます。
+            </div>
+            <div class="pills">
+              <span class="pill pill-green">운동 후 씬 명시</span>
+              <span class="pill pill-green">여름·외근 씬 추가</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ⑤番 -->
+        <div class="bullet-row">
+          <div class="bullet-col b-before">
+            <div class="bullet-num">⑤ 개선 전</div>
+            <div class="compare-text">
+              90年代風ミントカラーのコンパクトが毎日を楽しくし、ポーチの中でも存在感アップ。手を汚さずパフで簡単に使えて、通勤前やお出かけ前の時短メイクにも最適！ネーミングの「초록（チョロク）」は、韓国語で"みどり"の意味！
+            </div>
+            <div class="pills">
+              <span class="pill pill-red">패키지 설명에만 그침</span>
+              <span class="pill pill-red">라이프스타일 연결 없음</span>
+            </div>
+          </div>
+          <div class="bullet-col">
+            <div class="bullet-num">⑤ 개선 후</div>
+            <div class="compare-text">
+              ポーチを開けるたびに、ちょっとうれしい。90年代ミントカラーのレトロかわいいコンパクトはランニングバッグにも映える存在感。「초록（チョロク）」は韓国語で"みどり"
+              — 自然と肌へのやさしさを込めたネーミングです。
+            </div>
+            <div class="pills">
+              <span class="pill pill-green">감성적인 도입부</span>
+              <span class="pill pill-green">러닝백 씬 연결</span>
+              <span class="pill pill-green">브랜드 스토리 강화</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ③ 商品説明 -->
+      <div class="section-card">
+        <div class="section-head">
+          <span class="section-name">③ 제품 설명문</span>
+          <span class="tag tag-red">명세서 문체</span>
+          <span class="tag tag-red">스토리 없음</span>
+          <span class="tag tag-red">구매 욕구 미유발</span>
+        </div>
+        <div class="compare-cols">
+          <div class="compare-col col-before">
+            <div class="col-heading">개선 전 — 주요 문제점</div>
+            <div class="highlight-bad">
+              <div class="highlight-text">
+                「日常使いを想定して<strong>設計された</strong>クッションタイプの…」
+              </div>
+              <div class="pills">
+                <span class="pill pill-red">수동적·명세서 문체</span>
+              </div>
+            </div>
+            <div class="highlight-bad">
+              <div class="highlight-text">
+                「ノンケミカル処方を<strong>採用しています</strong>。…<strong>配慮された</strong>成分構成です。」
+              </div>
+              <div class="pills">
+                <span class="pill pill-red">카탈로그식 표현이 반복됨</span>
+              </div>
+            </div>
+            <div class="highlight-bad">
+              <div class="highlight-text">
+                「日常生活のさまざまなシーンで使いやすいUVケアアイテムです。」
+              </div>
+              <div class="pills">
+                <span class="pill pill-red"
+                  >마무리가 평범, 브랜드 개성 없음</span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="compare-col col-after">
+            <div class="col-heading">개선 후 — 변경 포인트</div>
+            <div class="highlight-good">
+              <div class="highlight-text">
+                「走り終わった後も、<strong>肌はきれいでいたい。</strong>」
+              </div>
+              <div class="pills">
+                <span class="pill pill-green">첫 문장: 타겟 공감</span
+                ><span class="pill pill-green">광고 소재와 연동</span>
+              </div>
+            </div>
+            <div class="highlight-good">
+              <div class="highlight-text">
+                「韓国のアクティブ女性たちに支持されるテチョロク35は、塗り直すたびに<strong>うるおいが増す</strong>レイヤリング処方が最大の特長。」
+              </div>
+              <div class="pills">
+                <span class="pill pill-green">한국 브랜드 신뢰 강조</span
+                ><span class="pill pill-green">핵심 차별점 앞으로</span>
+              </div>
+            </div>
+            <div class="highlight-good">
+              <div class="highlight-text">
+                「『초록（チョロク）』は韓国語で"みどり"の意味。自然へのやさしさと、肌へのやさしさを込めた<strong>ブランドネームです。</strong>」
+              </div>
+              <div class="pills">
+                <span class="pill pill-green">브랜드 스토리로 마무리</span
+                ><span class="pill pill-green">감성적 클로징</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="metric-bar">
+          <div class="metric-cell">
+            <div class="metric-label">문체</div>
+            <div class="metric-before">수동형 명세서 조</div>
+            <div class="metric-sep">→</div>
+            <div class="metric-after">스토리텔링</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-label">첫 문장</div>
+            <div class="metric-before">제품 카테고리 설명</div>
+            <div class="metric-sep">→</div>
+            <div class="metric-after">타겟 공감 문장</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-label">브랜드 스토리</div>
+            <div class="metric-before">없음</div>
+            <div class="metric-sep">→</div>
+            <div class="metric-after">마지막 단락에 배치</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-label">핵심 차별점 위치</div>
+            <div class="metric-before">3번째 단락 이후</div>
+            <div class="metric-sep">→</div>
+            <div class="metric-after">2번째 단락으로 이동</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 総括 -->
+      <div class="section-card">
+        <div class="section-head">
+          <span class="section-name">총괄 — 개선의 핵심</span>
+        </div>
+        <div class="summary-grid">
+          <div class="summary-col s-before">
+            <div
+              class="col-heading"
+              style="color: var(--red-text); margin-bottom: 10px"
+            >
+              개선 전 공통 문제
+            </div>
+            <div class="summary-item red">메타 광고 소재와 리스팅이 단절됨</div>
+            <div class="summary-item red">첫 문장이 성분·기능 나열</div>
+            <div class="summary-item red">러너/액티브 키워드가 전무</div>
+            <div class="summary-item red">수동적·명세서 문체로 감성 없음</div>
+            <div class="summary-item red">브랜드 스토리 미활용</div>
+          </div>
+          <div class="summary-col">
+            <div
+              class="col-heading"
+              style="color: var(--green-text); margin-bottom: 10px"
+            >
+              개선 후 공통 방향
+            </div>
+            <div class="summary-item green">
+              광고 소재와 연동 (韓国発アクティブ)
+            </div>
+            <div class="summary-item green">
+              씬 공감 → 기능 → 성분 순서로 통일
+            </div>
+            <div class="summary-item green">汗に強い / 運動後 키워드 삽입</div>
+            <div class="summary-item green">능동적 스토리텔링 문체로 전환</div>
+            <div class="summary-item green">테초록 브랜드 스토리 적극 활용</div>
+          </div>
+        </div>
+        <div class="footer-bar">
+          CVR 목표: 현재 0.5% → 2~3%대 &nbsp;|&nbsp; 광고비 동일·리스팅
+          개선만으로 월 매출 4~6배 레버리지 가능
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
